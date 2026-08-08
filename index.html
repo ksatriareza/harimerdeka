@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dirgahayu RI Ke-81</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(to bottom, #fff 50%, #ff0000 50%);
+    font-family: 'Arial', sans-serif;
+    color: #222;
+    text-align: center;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* LOGO GARUDA */
+  .garuda {
+    width: 180px;
+    margin-top: 40px;
+    animation: fadeIn 2s ease-in;
+    filter: drop-shadow(0 0 10px gold);
+  }
+
+  /* BENDERA BERKIBAR */
+  .flag {
+    width: 300px;
+    height: 200px;
+    margin: 30px auto;
+    background: linear-gradient(to bottom, #ff0000 50%, #ffffff 50%);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: wave 3s ease-in-out infinite;
+    border: 3px solid gold;
+  }
+  @keyframes wave {
+    0%, 100% { transform: rotate(-1deg) scaleY(1); }
+    50% { transform: rotate(1deg) scaleY(1.05); }
+  }
+
+  h1 {
+    font-size: 2.5em;
+    color: #c00;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    margin-bottom: 10px;
+  }
+  h2 { color: #333; margin-bottom: 20px; }
+
+  /* COUNTDOWN */
+  #countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+  }
+  .time-box {
+    background: #fff;
+    border: 3px solid #c00;
+    border-radius: 15px;
+    padding: 15px;
+    width: 90px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  .time-box span {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #c00;
+  }
+
+  /* PLAYER LAGU */
+  .music {
+    margin: 20px auto;
+    padding: 15px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    border: 2px solid gold;
+  }
+
+  /* UCAPAN BUAT AYU */
+  .ucapan {
+    font-size: 1.1em;
+    margin: 30px 20px;
+    line-height: 1.8;
+    color: #333;
+    background: rgba(255,255,255,0.8);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 30px auto;
+    border-left: 5px solid #c00;
+  }
+  .ucapan span { color: #c00; font-weight: bold; }
+
+  /* KEMBANG API */
+  canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 999; }
+
+  @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+  <img src="garuda-removebg-preview.png" 
+       alt="Garuda Pancasila" class="garuda">
+
+  <h1>DIRGAHAYU REPUBLIK INDONESIA</h1>
+  <h2>17 Agustus 1945 - 17 Agustus 2026 | 81 Tahun Merdeka</h2>
+
+  <div class="flag"></div>
+
+  <h2>Menuju Hari Kemerdekaan</h2>
+  <div id="countdown">
+    <div class="time-box"><span id="days">00</span><p>Hari</p></div>
+    <div class="time-box"><span id="hours">00</span><p>Jam</p></div>
+    <div class="time-box"><span id="minutes">00</span><p>Menit</p></div>
+    <div class="time-box"><span id="seconds">00</span><p>Detik</p></div>
+  </div>
+
+  <div class="music">
+    <h3>🎵 Lagu Kebangsaan</h3>
+    <!-- TARUH FILE LAGU KAMU DI SINI, NAMA: harimerdeka.webm -->
+    <audio controls loop>
+      <source src="harimerdeka.webm" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="ucapan">
+    <p><b>Untuk Indonesia</span></b></p>
+    <p>Seperti para pahlawan berjuang merebut kemerdekaan dari Belanda Dan Jepang,<br>
+    aku juga berjuang merebut hatimu dengan doa, ikhtiar, dan kesetiaan.</p>
+    <p>- Dari <span>Ghost00</span>, Pejuang Cinta & Nusa 🇮🇩</p>
+  </div>
+
+<script>
+  // COUNTDOWN KE 17 AGUSTUS 2026 00:00 WIB
+  const targetDate = new Date("Aug 17, 2026 00:00:00").getTime();
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  let fireworks = [];
+
+  const x = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+    if (distance < 0) {
+      clearInterval(x);
+      document.getElementById("countdown").innerHTML = "<h1 style='color:gold'>MERDEKA! SELAMAT HUT RI KE-81!</h1>";
+      startFireworks(); // Nyalain kembang api
+    }
+  }, 1000);
+
+  // FUNGSI KEMBANG API
+  function startFireworks() {
+    setInterval(() => {
+      fireworks.push({
+        x: Math.random() * canvas.width,
+        y: canvas.height,
+        vy: -10 - Math.random() * 5,
+        color: `hsl(${Math.random()*360},100%,50%)`
+      });
+    }, 200);
+
+    function animate() {
+      ctx.fillStyle = "rgba(0,0,0,0.1)";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      fireworks.forEach((f,i) => {
+        f.y += f.vy;
+        f.vy += 0.2;
+        ctx.beginPath();
+        ctx.arc(f.x,f.y,3,0,Math.PI*2);
+        ctx.fillStyle = f.color;
+        ctx.fill();
+        if(f.y > canvas.height) fireworks.splice(i,1);
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  }
+</script>
+
+</body>
+</html>
